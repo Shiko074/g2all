@@ -1,91 +1,81 @@
+/* SHIKO PS4 HOST — visual refresh only.
+   Existing exploit scripts, payloads, firmware routing and cache files are unchanged. */
+:root {
+  color-scheme: dark;
+  --bg: #080b12;
+  --panel: rgba(12, 17, 29, .88);
+  --text: #f4f7fb;
+  --muted: #b8c2d1;
+  --accent: #e11d48;
+  --accent2: #fb7185;
+  --line: rgba(255,255,255,.16);
+}
 html {
-    background-image: url('img.jpg');
-    background-position: center;
-    background-size: cover;
-    background-attachment: fixed;
-    background-repeat: no-repeat;
-    background-color: #24272b;
-    color: white;
-    text-align: center;
-    overflow: hidden;
+  min-height: 100%;
+  background: var(--bg) url('img.jpg') center / cover fixed no-repeat;
+  color: var(--text);
+  text-align: center;
+  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
-
+body {
+  box-sizing: border-box;
+  min-height: 100vh;
+  margin: 0;
+  padding: 22px 14px 38px;
+  background: linear-gradient(180deg, rgba(3,7,16,.91), rgba(3,7,16,.72));
+}
 h1 {
-    text-shadow: 0.1em 0.1em 0.2em black;
-    font-size: 25px;
-    color: white;
+  color: var(--text);
+  font-size: clamp(21px, 4vw, 30px);
+  text-shadow: 0 3px 16px #000;
+  line-height: 1.35;
 }
-
-a {
-    text-decoration: none;
+h2, h3 { color: var(--accent2); }
+p { color: var(--muted); }
+a { color: var(--accent2); text-decoration: none; }
+a:hover { color: #fff; }
+hr {
+  max-width: 900px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 18px auto;
 }
-
-#progress {
-    display: block;
-}
-
-#menu {
-    display: block;
-}
-
-#crypto {
-    display: none;
-}
-
-#tools {
-    display: none;
-}
-
-#lnx {
-    display: none;
-}
-
-#mods {
-    display: none;
-}
-
+#progress, #menu { display: block; }
+#crypto, #tools, #lnx, #mods { display: none; }
+#msgs, #msgs2 { overflow-wrap: anywhere; }
 .btn {
-    background-color: #003263;
-    color: white;
-    width: 227px;
-    height: 46px;
-    padding-bottom: 5px;
-    text-align: center;
-    font-size: 20px;
-    margin-top: 8px;
-    margin-bottom: 8px;
-    margin-left: 5px;
-    margin-right: 5px;
-    border-style: none;
-    transition-duration: 0.4s;
-    cursor: pointer;
-    border-radius: 4px;
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  min-width: min(220px, 92vw);
+  min-height: 48px;
+  padding: 10px 18px;
+  margin: 8px 5px;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 12px;
+  background: linear-gradient(135deg, #9f1239, var(--accent));
+  color: #fff;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0,0,0,.32);
+  transition: transform .18s ease, filter .18s ease, box-shadow .18s ease;
 }
-
-.btn:hover {
-    background-color: #0069d9;
+.btn:hover, .btn:focus-visible {
+  filter: brightness(1.16);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(225,29,72,.25);
+  outline: none;
 }
-
-.btn-onln {
-    background-color: #076300;
-}
-
-.btn-onln:hover {
-    background-color: #18891b;
-}
-
-.btn-toolbox {
-    background-color: #ae2301;
-}
-
-.btn-toolbox:hover {
-    background-color: #d42a01;
-}
-
-.btn-multi {
-    background-color: #b8860b;
-}
-
-.btn-multi:hover {
-    background-color: #daa520;
+.btn:active { transform: translateY(0); }
+.btn-onln { background: linear-gradient(135deg, #166534, #22c55e); }
+.btn-toolbox { background: linear-gradient(135deg, #9a3412, #f97316); }
+.btn-multi { background: linear-gradient(135deg, #a16207, #facc15); color: #111827; }
+@media (max-width: 520px) {
+  body { padding: 16px 8px 30px; }
+  .btn { width: min(94vw, 360px); margin: 7px auto; }
 }
